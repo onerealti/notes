@@ -1,7 +1,7 @@
 ---
 title: 'Expt. 1 — Spring Mass System'
 description: 'Natural frequency of longitudinal vibrations of a spring–mass system, theoretical vs experimental.'
-pubDate: 'December 15 2026'
+pubDate: 'December 14 2026'
 tags: ['Lab-Record', 'Vibrations']
 category: 'Dynamics of Machines'
 ---
