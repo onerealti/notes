@@ -15,6 +15,8 @@ const blog = defineCollection({
     tags: z.array(z.string()).default(['unsorted']),
     isDraft: z.boolean().default(false),
     category: z.string().default('unsorted'),
+    /** Experiment number: records published together are listed in this order. */
+    expt: z.number().optional(),
   }),
 });
 

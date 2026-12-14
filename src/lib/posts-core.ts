@@ -19,6 +19,7 @@ export interface PostSource {
     heroImage?: string;
     tags: string[];
     category: string;
+    expt?: number;
   };
 }
 
@@ -99,10 +100,14 @@ export function toPost<E extends PostSource>(entry: E): Post<E> {
   };
 }
 
-/** Newest first; same day falls back to title for a stable order. */
+const exptOf = (p: object): number =>
+  (p as { entry?: { data?: { expt?: number } } }).entry?.data?.expt ?? Number.MAX_SAFE_INTEGER;
+
+/** Newest first; same day falls back to experiment number, then title, for a stable order. */
 export function sortPosts<P extends Pick<Post, 'pubDate' | 'title'>>(posts: P[]): P[] {
   return [...posts].sort(
-    (a, b) => b.pubDate.valueOf() - a.pubDate.valueOf() || a.title.localeCompare(b.title),
+    (a, b) =>
+      b.pubDate.valueOf() - a.pubDate.valueOf() || exptOf(a) - exptOf(b) || a.title.localeCompare(b.title),
   );
 }
 
